@@ -56,6 +56,11 @@ class AlienInvasion:
         self.explosion_sound = pygame.mixer.Sound(
              str(self.settings.explosion_sound)
         )
+        # Load the mission button sound.
+        self.button_sound = pygame.mixer.Sound(
+            str(self.settings.button_sound)
+        )
+        self.button_sound.set_volume(1.0)
         # Create the V-shaped TIE fighter fleet.
         self.fleet = AlienFleet(self)
         self.fleet.create_fleet()
@@ -146,6 +151,12 @@ class AlienInvasion:
                 self.stats.game_active = False
                 self.fleet.aliens.empty()
                 self.arsenal.arsenal.empty()
+                # Play endgame music.
+                pygame.mixer.music.load(
+                    str(self.settings.game_over_music)
+                )
+                pygame.mixer.music.set_volume(0.4)
+                pygame.mixer.music.play(-1)
                 
                 print("Game Over!")
             else:
@@ -204,7 +215,8 @@ class AlienInvasion:
         button_clicked = self.play_button.rect.collidepoint(mouse_pos)
 
         if button_clicked and not self.stats.game_active:
-            self.restart_game() 
+            self.button_sound.play()
+            self.restart_game()
 
 
 
@@ -219,7 +231,11 @@ class AlienInvasion:
         self.hud.prep_level()
         self.hud.prep_ships()
 
-        self.stats.game_active = True    
+        self.stats.game_active = True 
+        # Play background music during the mission.
+        pygame.mixer.music.load(str(self.settings.battle_music))
+        pygame.mixer.music.set_volume(0.3)
+        pygame.mixer.music.play(-1) 
         self.arsenal.arsenal.empty()  
         self.settings.fleet_direction = 1
         self.fleet.create_fleet()  

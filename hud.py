@@ -1,3 +1,13 @@
+"""
+Program Name: Attacked by Rebels - Track 2
+Author: Yasir
+Purpose: Display the score, high score, level, and remaining lives.
+Starter Code Links: Alien Invasion in class tutorial
+Date Updated: 12/13/2026
+"""
+
+
+
 import pygame
 from pygame.sprite import Group
 from typing import TYPE_CHECKING
@@ -18,8 +28,8 @@ class HUD:
         self.settings = game.settings
         self.stats = game.stats
         # Font settings for scoring information.
-        self.text_color = (255, 255, 255)
-        self.font = pygame.font.SysFont(None, 48)
+        self.text_color = (255, 215, 0)
+        self.font = pygame.font.SysFont("Arial", 26, bold=True)
         # Prepare the HUD information.
         self.prep_score()
         self.prep_high_score()
@@ -29,7 +39,7 @@ class HUD:
     def prep_score(self):
         """Turn the score into a rendered image."""
         rounded_score = round(self.stats.score, -1)
-        score_str = f"{rounded_score:,}"
+        score_str = f"Score: {rounded_score:,}"
 
         self.score_image = self.font.render(
             score_str, True, self.text_color
@@ -37,7 +47,7 @@ class HUD:
         # Position the score at the top-right corner.
         self.score_rect = self.score_image.get_rect()
         self.score_rect.right = self.screen_rect.right - 20
-        self.score_rect.top = 20
+        self.score_rect.bottom = self.screen_rect.bottom - 20
 
     def prep_high_score(self):
         """Turn the high score into a rendered image."""
@@ -54,15 +64,15 @@ class HUD:
 
     def prep_level(self):
         """Turn the level into a rendered image."""
-        level_str = str(self.stats.level)
+        level_str = f"Wave: {self.stats.level}"
 
         self.level_image = self.font.render(
             level_str, True, self.text_color
         )
         # Position the level below the score.
         self.level_rect = self.level_image.get_rect()
-        self.level_rect.right = self.screen_rect.right - 20
-        self.level_rect.top = 70
+        self.level_rect.left = 20
+        self.level_rect.bottom = self.screen_rect.bottom - 20
 
     def prep_ships(self):
         """Show how many ships are left."""

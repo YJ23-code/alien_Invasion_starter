@@ -1,3 +1,15 @@
+"""
+Program Name: Attacked by Rebels - Track 2
+Author: Yasir
+Purpose: Create a themed mission start mission button
+Starter Code Links: Alien Invasion in class tutorial
+Date updated: 12/13/2026
+"""
+
+
+
+
+
 import pygame
 from typing import TYPE_CHECKING
 
@@ -12,10 +24,11 @@ class Button:
             self.screen = game.screen
             self.screen_rect = self.screen.get_rect()
             # set the dimensions and properties of the button
-            self.width, self.height = 200, 50
-            self.button_color = (0, 135, 0)
-            self.text_color = (255, 255, 255)
-            self.font = pygame.font.SysFont(None, 48)
+            self.width, self.height = 320, 65
+            self.button_color = (15, 15, 25)
+            self.hover_color = (50, 50, 65)
+            self.text_color = (255, 215, 0)
+            self.font = pygame.font.SysFont("Arial", 32, bold=True)
             self.rect = pygame.Rect(0, 0, self.width, self.height)
             self.rect.center = self.screen_rect.center
             self._prep_msg(msg)
@@ -29,6 +42,21 @@ class Button:
                 self.msg_image_rect.center = self.rect.center
 
         def draw_button(self):
-                    """Draw blank button and then draw message"""
-                    self.screen.fill(self.button_color, self.rect)
-                    self.screen.blit(self.msg_image, self.msg_image_rect)
+            """Draw the button with a gold border."""
+
+            if self.rect.collidepoint(pygame.mouse.get_pos()):
+                color = self.hover_color
+            else:
+                color = self.button_color
+
+            pygame.draw.rect(
+                self.screen, color,
+                self.rect, border_radius=8
+            )
+
+            pygame.draw.rect(
+                self.screen, self.text_color,
+                self.rect, width=2, border_radius=8
+            )
+
+            self.screen.blit(self.msg_image, self.msg_image_rect)

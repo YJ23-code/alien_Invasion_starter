@@ -3,7 +3,7 @@ Program Name: Attacked by Rebels - Track 2
 Author: Yasir 
 Purpose: Store game settings, asset paths, and difficulty settings.
 Starter Code: Alien Invasion in class tutorial
-Date: 11/21/2026
+Date: 11/22/2026
 """
 
 
@@ -25,6 +25,9 @@ class Settings:
         self.bullet_file = Path(__file__).resolve().parent / 'Assets' / 'images' / 'red_laser.png'
         self.laser_sound = Path(__file__).resolve().parent / 'Assets' / 'sound' / 'xwing_laser.mp3'
         self.explosion_sound = Path(__file__).resolve().parent / 'Assets' / 'sound' / 'tie_explosion.mp3'
+        self.button_sound = Path(__file__).resolve().parent / 'Assets' / 'sound' / 'button_click.mp3'
+        self.battle_music = Path(__file__).resolve().parent / 'Assets' / 'sound' / 'battle_music.mp3'
+        self.game_over_music = Path(__file__).resolve().parent / 'Assets' / 'sound' / 'game_over.wav'
         self.bullet_speed = 7
         self.bullet_w = 25
         self.bullet_h = 80
