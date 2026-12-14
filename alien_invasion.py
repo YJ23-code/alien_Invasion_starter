@@ -18,8 +18,8 @@ from arsenal import Arsenal
 from alien_fleet import AlienFleet
 from game_stats import GameStats
 from explosion import Explosion
-#from button import Button
-#from hud import HUD
+from button import Button
+from hud import HUD
 
 
 class AlienInvasion:
@@ -35,10 +35,10 @@ class AlienInvasion:
         self.screen = pygame.display.set_mode(
             (self.settings.screen_w, self.settings.screen_h)
         )
-        # Make the play button.
-        #self.play_button = Button(self, "Play")
+        # Create the mission start button
+        self.play_button = Button(self, "Begin Mission")
         # Create the HUD.
-       # self.hud = HUD(self)
+        self.hud = HUD(self)
         pygame.display.set_caption(self.settings.name)
 
         self.bg = pygame.image.load(self.settings.bg_file)
@@ -93,17 +93,35 @@ class AlienInvasion:
                     if collisions:
                         self.explosion_sound.play()
 
+                        # Add points and create explosions.
                         for hit_aliens in collisions.values():
                             for alien in hit_aliens:
+                                self.stats.score += 100
                                 explosion = Explosion(
                                     alien.rect.centerx,
                                     alien.rect.centery
                                 )
                                 self.explosions.append(explosion)
-                    # Create another wave when all TIE fighters are destroyed.
-                    if not self.fleet.aliens:
-                     self.settings.fleet_direction = 1
-                     self.fleet.create_fleet()            
+
+                        # Update the score on the HUD.
+                        self.hud.prep_score()
+                        # Update and save the high score.
+                        if self.stats.score > self.stats.high_score:
+                           self.stats.high_score = self.stats.score
+                           self.hud.prep_high_score()
+                           self.stats.save_high_score()
+
+                   # Create another wave when all TIE fighters are destroyed.
+                if not self.fleet.aliens:
+                  self.arsenal.arsenal.empty()
+
+                   # Increase the level and update the HUD.
+                  self.stats.level += 1
+                  self.hud.prep_level()
+
+                  # Create the next fleet.
+                  self.settings.fleet_direction = 1
+                  self.fleet.create_fleet()
 
             # Update explosions every frame.
             for explosion in self.explosions[:]:
@@ -122,7 +140,7 @@ class AlienInvasion:
             self.stats.ships_left -= 1
             print(f"Ships left: {self.stats.ships_left}")
             # Update the remaining ship icons.
-             #self.hud.prep_ships()
+            self.hud.prep_ships()
 
             if self.stats.ships_left == 0:
                 self.stats.game_active = False
@@ -175,10 +193,10 @@ class AlienInvasion:
                 elif event.key == pygame.K_DOWN:
                     self.ship.moving_down = False
 
-            # Play button disabled for Milestone 2.
-            # elif event.type == pygame.MOUSEBUTTONDOWN:
-            #     mouse_pos = pygame.mouse.get_pos()
-            #     self._check_play_button(mouse_pos)
+            # Check for mouse clicks on the play button.
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                mouse_pos = pygame.mouse.get_pos()
+                self._check_play_button(mouse_pos)
 
 
     def _check_play_button(self, mouse_pos):
@@ -218,10 +236,10 @@ class AlienInvasion:
             explosion.draw(self.screen)
         # Draw theplay button if the game is inactive.
         # Play button and HUD remain disabled for Milestone 2.
-        #if not self.stats.game_active:
-            #self.play_button.draw_button()
+        if not self.stats.game_active:
+            self.play_button.draw_button()
             # Draw the HUD.
-        #self.hud.show_hud()
+        self.hud.show_hud()
         pygame.display.flip()
 
 

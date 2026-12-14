@@ -3,7 +3,7 @@ Program Name: Attacked by Rebels - Track 2
 Author: Yasir 
 Purpose: Track player lives and game statistics.
 Starter Code Links: Alien Invasion in class tutorial
-Date: 11/21/2026
+Date: 12/13/2026
 """
 
 
@@ -19,7 +19,7 @@ class GameStats:
         """Initialize statistics."""
         self.settings = game.settings
         self.reset_stats()
-        self.game_active = True
+        self.game_active = False
         # High score should not reset with each new game.
         self.high_score = 0
         # Location of the saved high-score file.
