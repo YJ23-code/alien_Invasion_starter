@@ -4,7 +4,7 @@ Author: Yasir
 Purpose: Run the Star Wars game and manage player movement,
          TIE fighter fleets, collisions, lives, and explosions.
 Starter Code Links: Alien Invasion in class tutorial
-Date: 11/22/2026
+Date: 12/13/2026
 """
 
 
@@ -28,7 +28,7 @@ class AlienInvasion:
         """Intialize the game settings, screen, ship, and lasers"""
         pygame.init()
         self.settings = Settings()
-        # Track remaining lives for Milestone 2.
+        # Initialize game statistics.
         self.stats = GameStats(self)
         
 
@@ -37,6 +37,8 @@ class AlienInvasion:
         )
         # Create the mission start button
         self.play_button = Button(self, "Begin Mission")
+        # Create the game over message.
+        self.game_over_font = pygame.font.SysFont("Arial", 48, bold=True)
         # Create the HUD.
         self.hud = HUD(self)
         pygame.display.set_caption(self.settings.name)
@@ -117,7 +119,7 @@ class AlienInvasion:
                            self.stats.save_high_score()
 
                    # Create another wave when all TIE fighters are destroyed.
-                if not self.fleet.aliens:
+                if self.stats.game_active and not self.fleet.aliens:
                   self.arsenal.arsenal.empty()
 
                    # Increase the level and update the HUD.
@@ -250,10 +252,18 @@ class AlienInvasion:
         # Draw explosion animation
         for explosion in self.explosions:
             explosion.draw(self.screen)
-        # Draw theplay button if the game is inactive.
-        # Play button and HUD remain disabled for Milestone 2.
+        # # Draw the mission button when the game is inactive.
         if not self.stats.game_active:
             self.play_button.draw_button()
+
+            if self.stats.ships_left == 0:
+                message = self.game_over_font.render(
+                    "MISSION FAILED", True, (255, 215, 0)
+                )
+                message_rect = message.get_rect()
+                message_rect.centerx = self.screen.get_rect().centerx
+                message_rect.bottom = self.play_button.rect.top - 30
+                self.screen.blit(message, message_rect)
             # Draw the HUD.
         self.hud.show_hud()
         pygame.display.flip()

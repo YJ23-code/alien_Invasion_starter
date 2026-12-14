@@ -1,3 +1,13 @@
+"""
+Program Name: Attacked by Rebels - Track 2
+Author: Yasir
+Purpose: Create and manage the V-shaped TIE fighter fleet.
+Starter Code Links: Alien Invasion in class tutorial
+Date Updated: 12/13/2026
+"""
+
+
+
 import pygame
 from alien import Alien
 

@@ -3,7 +3,7 @@ Program Name: Attacked by Rebels - Track 2
 Author: Yasir 
 Purpose: Create a visual explosion when a TIE fighter is destroyed.
 Starter Code: Alien Invasion in class tutorial
-Date: 11/21/2026
+Date: 11/22/2026
 """
 
 import pygame
