@@ -7,3 +7,7 @@ https://youtu.be/mvUYDE_KRAs
 ## Final_Project_Demo
 
 [Final Project Demo](https://youtu.be/DDvS35UWapY)
+
+## Final Presentation
+
+[Presentation Slides](Attacked%20by%20Rebels.pptx)
